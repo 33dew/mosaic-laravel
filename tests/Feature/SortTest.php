@@ -20,9 +20,9 @@ it('rejects sorting by fields that are not sortable or not visible', function ()
     getJson('/api/posts?sort=body,-internal_note,author')
         ->assertStatus(400)
         ->assertJsonPath('errors.sort', [
-            'Sorting by [body] is not allowed. Allowed: id, title, views, publish_on, published_at.',
-            'Sorting by [internal_note] is not allowed. Allowed: id, title, views, publish_on, published_at.',
-            'Sorting by [author] is not allowed. Allowed: id, title, views, publish_on, published_at.',
+            'Sorting by [body] is not allowed. Allowed: id, title, views, price, publish_on, published_at.',
+            'Sorting by [internal_note] is not allowed. Allowed: id, title, views, price, publish_on, published_at.',
+            'Sorting by [author] is not allowed. Allowed: id, title, views, price, publish_on, published_at.',
         ]);
 });
 

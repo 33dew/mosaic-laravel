@@ -27,6 +27,7 @@ it('lists records with index fields only', function (): void {
                 'status' => 'published',
                 'views' => 3,
                 'rating' => 4.5,
+                'price' => null,
                 'is_featured' => false,
                 'publish_on' => '2026-03-01',
                 'published_at' => '2026-03-01T10:15:00Z',

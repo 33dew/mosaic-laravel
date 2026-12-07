@@ -132,5 +132,5 @@ it('lists allowed filters in the error message', function (): void {
         ->assertStatus(400)
         ->assertJsonPath('message', 'The query parameters are invalid.');
 
-    expect($response->json('errors'))->toBe(['filter.body' => ['Filtering by [body] is not allowed. Allowed: id, title, status, views, rating, is_featured, publish_on, published_at, author, cover_path, tags, comments.']]);
+    expect($response->json('errors'))->toBe(['filter.body' => ['Filtering by [body] is not allowed. Allowed: id, title, status, views, rating, price, is_featured, publish_on, published_at, author, cover_path, tags, comments.']]);
 });

@@ -34,6 +34,7 @@ return new class extends Migration
             $table->string('status');
             $table->unsignedInteger('views')->default(0);
             $table->decimal('rating', 3, 1)->nullable();
+            $table->bigInteger('price')->nullable();
             $table->boolean('is_featured')->default(false);
             $table->date('publish_on')->nullable();
             $table->timestamp('published_at')->nullable();

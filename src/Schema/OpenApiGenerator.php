@@ -440,6 +440,7 @@ final class OpenApiGenerator
             'id' => $owner === null ? ['type' => ['integer', 'string']] : self::keySchema($owner),
             'integer' => self::constraints(['type' => 'integer'], $rules, numeric: true),
             'number' => self::constraints(['type' => 'number'], $rules, numeric: true),
+            'money' => self::constraints(['type' => 'integer', 'description' => self::moneyDescription($field)], $rules, numeric: true),
             'boolean' => ['type' => 'boolean'],
             'date' => ['type' => 'string', 'format' => 'date'],
             'datetime' => ['type' => 'string', 'format' => 'date-time'],
@@ -462,6 +463,14 @@ final class OpenApiGenerator
         $schema = ['title' => $field->label, ...$schema];
 
         return $field->nullable || ($output && $field->type === 'morphTo') ? self::nullable($schema) : $schema;
+    }
+
+    private static function moneyDescription(FieldDefinition $field): string
+    {
+        $currency = is_string($field->meta['currency'] ?? null) ? $field->meta['currency'] : 'USD';
+        $decimals = is_int($field->meta['decimals'] ?? null) ? $field->meta['decimals'] : 2;
+
+        return "Amount in minor units of {$currency} ({$decimals} decimal places).";
     }
 
     /**

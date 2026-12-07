@@ -15,6 +15,7 @@ use Mosaic\Fields\HasMany;
 use Mosaic\Fields\Id;
 use Mosaic\Fields\Image;
 use Mosaic\Fields\Markdown;
+use Mosaic\Fields\Money;
 use Mosaic\Fields\MorphMany;
 use Mosaic\Fields\Number;
 use Mosaic\Fields\Text;
@@ -44,6 +45,7 @@ final class PostResource extends Resource
             Enum::make('status', PostStatus::class)->required()->filterable()->default(PostStatus::Draft->value),
             Number::make('views')->integer()->min(0)->sortable()->filterable()->default(0),
             Number::make('rating')->nullable()->min(0)->max(10)->filterable(),
+            Money::make('price')->currency('EUR')->nullable()->min(0)->sortable()->filterable(),
             Boolean::make('is_featured')->filterable()->default(false),
             Date::make('publish_on')->nullable()->sortable()->filterable(),
             DateTime::make('published_at')->nullable()->sortable()->filterable(),

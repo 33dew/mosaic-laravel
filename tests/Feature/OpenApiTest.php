@@ -67,7 +67,7 @@ it('describes every endpoint of a resource', function (): void {
 it('describes record, create and update schemas', function (): void {
     $schemas = data_get(openApi(), 'components.schemas');
 
-    expect(data_get($schemas, 'Post.required'))->toBe(['id', 'title', 'status', 'views', 'rating', 'is_featured', 'publish_on', 'published_at', 'author', 'cover_path'])
+    expect(data_get($schemas, 'Post.required'))->toBe(['id', 'title', 'status', 'views', 'rating', 'price', 'is_featured', 'publish_on', 'published_at', 'author', 'cover_path'])
         ->and(data_get($schemas, 'Post.properties.status'))->toBe(['title' => 'Status', 'enum' => ['draft', 'published', 'archived']])
         ->and(data_get($schemas, 'Post.properties.rating'))->toBe(['title' => 'Rating', 'type' => ['number', 'null'], 'minimum' => 0, 'maximum' => 10])
         ->and(data_get($schemas, 'Post.properties.author'))->toBe(['title' => 'Author', 'oneOf' => [['type' => 'integer'], ['$ref' => '#/components/schemas/User']]])
@@ -95,7 +95,7 @@ it('describes list parameters, pivots and actions', function (): void {
         ->and(collect(arrayAt($export, 'get.parameters'))->pluck('name')->all())->toBe(['filter', 'sort', 'include', 'fields', 'search'])
         ->and(data_get($parameters->get('filter'), 'schema.properties.trashed'))->toBe(['enum' => ['with', 'only', 'without']])
         ->and(data_get($parameters->get('filter'), 'schema.properties.views.oneOf.1.properties'))->toHaveKeys(['eq', 'gte', 'in', 'null'])
-        ->and(data_get($parameters->get('sort'), 'description'))->toContain('Allowed: id, title, views, publish_on, published_at, internal_note.')
+        ->and(data_get($parameters->get('sort'), 'description'))->toContain('Allowed: id, title, views, price, publish_on, published_at, internal_note.')
         ->and(data_get($parameters->get('include'), 'description'))->toBe('Comma separated relations. Allowed: author.');
 
     expect(data_get($paths, '/posts/{id}/tags.get.responses.200.content.application/json.schema.properties.data.items.allOf.1.properties.pivot.required'))->toBe(['position', 'featured'])

@@ -80,3 +80,18 @@ it('requires the export ability when the policy defines it', function (): void {
 it('validates query parameters', function (): void {
     get('/api/posts/export.csv?sort=body', ['Accept' => 'application/json'])->assertStatus(400);
 });
+
+it('exports amounts in major units', function (): void {
+    post(['title' => 'A', 'price' => 12_999]);
+    post(['title' => 'B', 'price' => 5]);
+    post(['title' => 'C', 'price' => -250]);
+    post(['title' => 'D', 'price' => null]);
+
+    expect(csvRows(get('/api/posts/export.csv?sort=title&fields[posts]=title,price')))->toBe([
+        ['Title', 'Price'],
+        ['A', '129.99'],
+        ['B', '0.05'],
+        ['C', '-2.50'],
+        ['D', ''],
+    ]);
+});

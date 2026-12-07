@@ -38,6 +38,7 @@ it('creates a record and returns it with a location header', function (): void {
             'status' => 'published',
             'views' => 7,
             'rating' => 8.5,
+            'price' => null,
             'is_featured' => true,
             'publish_on' => '2026-05-01',
             'published_at' => '2026-05-01T10:30:00Z',

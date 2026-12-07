@@ -12,7 +12,7 @@ it('answers in the locale from the Accept-Language header', function (): void {
     getJson('/api/posts?sort=body', ['Accept-Language' => 'pl-PL,pl;q=0.9,en;q=0.5'])
         ->assertStatus(400)
         ->assertJsonPath('message', 'Parametry zapytania są nieprawidłowe.')
-        ->assertJsonPath('errors.sort', ['Sortowanie po [body] jest niedozwolone. Dozwolone: id, title, views, publish_on, published_at.']);
+        ->assertJsonPath('errors.sort', ['Sortowanie po [body] jest niedozwolone. Dozwolone: id, title, views, price, publish_on, published_at.']);
 
     expect(app()->getLocale())->toBe('pl');
 });
