@@ -55,14 +55,18 @@ final class ResourceRegistry
         }
 
         $directory = rtrim($directory, DIRECTORY_SEPARATOR);
-        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, RecursiveDirectoryIterator::SKIP_DOTS));
+        $paths = [];
 
-        foreach ($files as $file) {
-            if (! $file instanceof SplFileInfo || $file->getExtension() !== 'php') {
-                continue;
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, RecursiveDirectoryIterator::SKIP_DOTS)) as $file) {
+            if ($file instanceof SplFileInfo && $file->getExtension() === 'php') {
+                $paths[] = $file->getPathname();
             }
+        }
 
-            $relative = substr($file->getPathname(), strlen($directory) + 1, -4);
+        sort($paths, SORT_STRING);
+
+        foreach ($paths as $path) {
+            $relative = substr($path, strlen($directory) + 1, -4);
             $class = rtrim($namespace, '\\').'\\'.str_replace(DIRECTORY_SEPARATOR, '\\', $relative);
 
             if (class_exists($class) && is_subclass_of($class, Resource::class) && ! (new ReflectionClass($class))->isAbstract()) {

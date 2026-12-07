@@ -59,6 +59,14 @@ it('discovers resources in a directory', function (): void {
         ->and($registry->resolve('missing'))->toBeNull();
 });
 
+it('discovers resources in the order of their file paths', function (): void {
+    $registry = new ResourceRegistry(app());
+
+    $registry->discover(dirname(__DIR__).'/Fixtures', 'Mosaic\\Tests\\Fixtures');
+
+    expect(array_keys($registry->all()))->toBe(['comments', 'notes', 'posts', 'reactions', 'tags', 'users']);
+});
+
 it('registers resources through the Mosaic facade', function (): void {
     $registry = app(ResourceRegistry::class);
 
