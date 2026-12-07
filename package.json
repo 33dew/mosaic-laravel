@@ -1,6 +1,6 @@
 {
   "name": "@mosaickit/laravel",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Version and changelog of the mosaickit/laravel Composer package, managed by Changesets."
 }
