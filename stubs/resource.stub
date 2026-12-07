@@ -1,0 +1,19 @@
+<?php
+
+namespace {{ namespace }};
+
+use {{ namespacedModel }};
+use Mosaic\Fields\Id;
+use Mosaic\Resource;
+
+class {{ class }} extends Resource
+{
+    public static string $model = {{ model }}::class;
+
+    public function fields(): array
+    {
+        return [
+            Id::make(),
+        ];
+    }
+}

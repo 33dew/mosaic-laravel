@@ -1,0 +1,11 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: max
+    databaseMigrationsPath:
+        - tests/database/migrations
+    paths:
+        - src
+        - config
+        - tests

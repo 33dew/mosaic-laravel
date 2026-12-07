@@ -1,0 +1,64 @@
+{
+    "name": "mosaickit/laravel",
+    "description": "Declarative REST API, OpenAPI contract and admin panel for Laravel, generated from a single resource definition.",
+    "keywords": ["laravel", "rest", "api", "openapi", "admin", "panel", "crud", "headless"],
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://33dew.github.io/mosaic",
+    "support": {
+        "issues": "https://github.com/33dew/mosaic/issues",
+        "source": "https://github.com/33dew/mosaic",
+        "docs": "https://33dew.github.io/mosaic"
+    },
+    "require": {
+        "php": "^8.5",
+        "illuminate/contracts": "^13.0",
+        "illuminate/database": "^13.0",
+        "illuminate/http": "^13.0",
+        "illuminate/routing": "^13.0",
+        "illuminate/support": "^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.16",
+        "laravel/pint": "^1.32",
+        "orchestra/testbench": "^11.3",
+        "pestphp/pest": "^5.4",
+        "pestphp/pest-plugin-laravel": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mosaic\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mosaic\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "lint": "pint --test",
+        "fix": "pint",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "test": "pest",
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Mosaic\\MosaicServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
